@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RCCG Continent 11 — Youth Ministry Reporting (Fillable)</title>
+  <style>
+    :root{
+      --maroon:#7a0c0c; /* RCCG-style maroon */
+      --gold:#d4af37;
+      --muted:#f5f5f5;
+      --text:#222;
+      --card:#ffffff;
+      font-family: Inter, Roboto, Arial, sans-serif;
+    }
+    body{background:linear-gradient(180deg, #fff 0%, #fbfbfb 100%);color:var(--text);margin:0;padding:24px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{width:82px;height:82px;background:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .title{flex:1}
+    .title h1{margin:0;font-size:20px;color:var(--maroon)}
+    .title p{margin:4px 0 0;font-size:13px;color:#444}
+
+    form.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    .section{border:1px solid #eee;padding:14px;border-radius:10px;margin-bottom:14px}
+    .section h2{margin:0 0 10px;font-size:16px;color:var(--maroon)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:#333}
+    input[type=text],input[type=number],input[type=email],select,textarea,input[type=date]{width:100%;padding:8px;border-radius:6px;border:1px solid #dcdcdc;font-size:14px}
+    textarea{min-height:80px;resize:vertical}
+    .small{font-size:12px;color:#666}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    table th,table td{border:1px solid #e6e6e6;padding:8px;text-align:left;font-size:13px}
+    .actions{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .btn{background:var(--maroon);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--maroon);border:1px solid var(--maroon)}
+    .btn.gold{background:var(--gold);color:#222}
+    .muted{color:#666;font-size:13px}
+    .full{grid-column:1/-1}
+    .flex{display:flex;gap:12px;align-items:center}
+    .right{justify-content:flex-end}
+
+    /* responsive */
+    @media (max-width:800px){.grid{grid-template-columns:1fr}.logo{width:64px;height:64px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" id="logoPlaceholder">LOGO</div>
+      <div class="title">
+        <h1>RCCG Continent 11 — Youth Ministry</h1>
+        <p class="small">Monthly / Quarterly Performance Reporting Sheet (Interactive, fillable)</p>
+      </div>
+      <div class="meta">
+        <div class="small">Auto-filled: <span id="today"></span></div>
+      </div>
+    </header>
+
+    <form id="reportForm" class="card" onsubmit="return false;">
+
+      <!-- Administrative overview -->
+      <section class="section" id="sectionA">
+        <h2>SECTION A — ADMINISTRATIVE OVERVIEW</h2>
+        <div class="grid">
+          <div>
+            <label>Reporting Period</label>
+            <select id="reportingPeriod">
+              <option value="month">Month</option>
+              <option value="quarter">Quarter</option>
+            </select>
+          </div>
+          <div>
+            <label>Year</label>
+            <input type="number" id="year" min="2000" max="2100" />
+          </div>
+          <div>
+            <label>Province / Region</label>
+            <input type="text" id="province" />
+          </div>
+          <div>
+            <label>Submitted by</label>
+            <input type="text" id="submittedBy" />
+          </div>
+
+          <div>
+            <label>Designation</label>
+            <input type="text" id="designation" placeholder="e.g. RYP / ARYP / PYP..." />
+          </div>
+          <div>
+            <label>Submission Date</label>
+            <input type="date" id="submissionDate" />
+          </div>
+
+          <div>
+            <label>Total Number of Youth Fellowships / Parishes</label>
+            <input type="number" id="numFellowships" />
+          </div>
+          <div>
+            <label>Total Active Youth Members</label>
+            <input type="number" id="activeMembers" />
+          </div>
+
+          <div class="full">
+            <label>Provinces Covered (comma-separated)</label>
+            <input type="text" id="provincesCovered" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 10Cs section -->
+      <section class="section" id="sectionB">
+        <h2>SECTION B — SUMMARY PERFORMANCE BY STRATEGIC FOCUS (10C's)</h2>
+        <p class="small">Fill key actions, achievements, KPIs and evidence link for each of the 10 strategic focus areas.</p>
+
+        <div id="tenCs">
+          <!-- JS will populate rows -->
+        </div>
+      </section>
+
+      <!-- Section C — Evangelism... -->
+      <section class="section" id="sectionC">
+        <h2>SECTION C — EVANGELISM & DISCIPLESHIP IMPACT</h2>
+        <div class="grid">
+          <div>
+            <label>Souls Won (This Period)</label>
+            <input type="number" id="soulsWon" />
+          </div>
+          <div>
+            <label>Souls Won (YTD)</label>
+            <input type="number" id="soulsWonYTD" />
+          </div>
+
+          <div>
+            <label>Baptisms Conducted (This Period)</label>
+            <input type="number" id="baptisms" />
+          </div>
+          <div>
+            <label>Baptisms (YTD)</label>
+            <input type="number" id="baptismsYTD" />
+          </div>
+
+          <div>
+            <label>Discipleship Enrolments (This Period)</label>
+            <input type="number" id="discipleship" />
+          </div>
+          <div>
+            <label>Discipleship (YTD)</label>
+            <input type="number" id="discipleshipYTD" />
+          </div>
+
+          <div class="full">
+            <label>Converts Integrated into Church</label>
+            <input type="text" id="convertsIntegrated" />
+          </div>
+
+          <div class="full">
+            <label>Mission / Outreach Projects</label>
+            <textarea id="missionProjects"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section D -->
+      <section class="section" id="sectionD">
+        <h2>SECTION D — LEADERSHIP & CAPACITY DEVELOPMENT</h2>
+        <p class="small">Add programmes. Use the + button to add more rows.</p>
+        <div id="leadershipTableWrapper">
+          <table id="leadershipTable">
+            <thead>
+              <tr><th>Programme / Initiative</th><th>Date Held</th><th>No. of Participants</th><th>Facilitators / Trainers</th><th>Key Outcomes / Remarks</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="addLeadershipRow()">+ Add Programme</button>
+        </div>
+      </section>
+
+      <!-- Section E -->
+      <section class="section" id="sectionE">
+        <h2>SECTION E — DIGITAL & MEDIA PERFORMANCE</h2>
+        <p class="small">Add platform metrics. Use + to add rows.</p>
+        <table id="digitalTable">
+          <thead>
+            <tr><th>Platform</th><th>Followers (Start)</th><th>Followers (End)</th><th>Engagement Rate (%)</th><th>Top Content / Campaign</th><th>Remarks</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="actions">
+          <button class="btn" type="button" onclick="addDigitalRow()">+ Add Platform</button>
+        </div>
+      </section>
+
+      <!-- Section F -->
+      <section class="section" id="sectionF">
+        <h2>SECTION F — FINANCE & FUNDING REPORT</h2>
+        <p class="small">Add funding lines. ₦ currency assumed.</p>
+        <table id="financeTable">
+          <thead><tr><th>Funding Source / Campaign</th><th>Income (₦)</th><th>Expenditure (₦)</th><th>Balance (₦)</th><th>Remarks / Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="actions">
+          <button class="btn" type="button" onclick="addFinanceRow()">+ Add Line</button>
+        </div>
+      </section>
+
+      <!-- Section G -->
+      <section class="section" id="sectionG">
+        <h2>SECTION G — CHALLENGES & SUPPORT NEEDS</h2>
+        <textarea id="challenges" placeholder="Describe challenges and proposed solutions"></textarea>
+      </section>
+
+      <!-- Section H -->
+      <section class="section" id="sectionH">
+        <h2>SECTION H — TESTIMONIES & SUCCESS STORIES</h2>
+        <textarea id="testimonies" placeholder="Highlight testimonies, links and evidence"></textarea>
+      </section>
+
+      <!-- Section I -->
+      <section class="section" id="sectionI">
+        <h2>SECTION I — AUTHENTICATION & SUBMISSION</h2>
+        <div class="grid">
+          <div>
+            <label>Prepared By</label>
+            <input type="text" id="preparedBy" />
+          </div>
+          <div>
+            <label>Signature / Date</label>
+            <input type="text" id="signatureDate" placeholder="e-sign / name and date" />
+          </div>
+
+          <div>
+            <label>Endorsed By (RYP / ACYP)</label>
+            <input type="text" id="endorsedBy" />
+          </div>
+          <div>
+            <label>Received By (Continental Youth Office)</label>
+            <input type="text" id="receivedBy" />
+          </div>
+        </div>
+      </section>
+
+      <div class="actions right">
+        <button class="btn gold" type="button" onclick="printForm()">Print / Save as PDF</button>
+        <button class="btn" type="button" onclick="downloadJSON()">Download JSON</button>
+        <button class="btn secondary" type="button" onclick="resetForm()">Reset</button>
+      </div>
+
+    </form>
+
+    <p class="muted small">Notes: Replace the logo by setting an &lt;img&gt; into the #logoPlaceholder element or changing CSS. This is a client-side static form — no server submission is included. You can copy/download the HTML file and host it on any static hosting platform.</p>
+  </div>
+
+  <script>
+    // auto-fill today's date
+    document.getElementById('today').textContent = new Date().toLocaleDateString();
+    document.getElementById('submissionDate').valueAsDate = new Date();
+
+    const tenCNames = [
+      'Church Planting','Community Impact','Congregational Increase','Christ-Centred Discipleship','Compassionate Care','Consistent Capacity Building','Cross-Cultural Sensitivity','Creative Kingdom Enterprise','Cyber Church / Digital Evangelism','Continuous Covenant Prayer'
+    ];
+
+    const tenCContainer = document.getElementById('tenCs');
+    tenCNames.forEach((name, idx) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'section';
+      wrapper.style.marginTop = '8px';
+      wrapper.innerHTML = `
+        <h3 style="margin:0 0 8px;color:var(--maroon);">${idx+1}. ${name}</h3>
+        <div class="grid">
+          <div>
+            <label>Key Actions This Period</label>
+            <textarea data-key="actions-${idx}"></textarea>
+          </div>
+          <div>
+            <label>Results / Achievements</label>
+            <textarea data-key="results-${idx}"></textarea>
+          </div>
+          <div>
+            <label>Quantitative Data / KPIs</label>
+            <input type="text" data-key="kpis-${idx}" placeholder="e.g. new fellowships: 2, souls: 30" />
+          </div>
+          <div>
+            <label>Remarks / Evidence (Link or Report)</label>
+            <input type="text" data-key="evidence-${idx}" />
+          </div>
+        </div>
+      `;
+      tenCContainer.appendChild(wrapper);
+    });
+
+    // dynamic tables helpers
+    function addRow(tableId, cols){
+      const tbody = document.querySelector(`#${tableId} tbody`);
+      const tr = document.createElement('tr');
+      tr.innerHTML = cols.map(c=>`<td contenteditable>${c||''}</td>`).join('');
+      tbody.appendChild(tr);
+      return tr;
+    }
+    function addLeadershipRow(){ addRow('leadershipTable',['Programme / Initiative','YYYY-MM-DD','0','Facilitator','Key outcomes']); }
+    function addDigitalRow(){ addRow('digitalTable',['Platform','0','0','0','Top content','Remarks']); }
+    function addFinanceRow(){ addRow('financeTable',['Funding source','0','0','0','Notes']); }
+
+    // seed one blank row each
+    addLeadershipRow(); addDigitalRow(); addFinanceRow();
+
+    function collectTableData(tableId){
+      const rows = [];
+      document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr=>{
+        const cells = Array.from(tr.children).map(td=>td.textContent.trim());
+        rows.push(cells);
+      });
+      return rows;
+    }
+
+    function downloadJSON(){
+      const obj = {};
+      // section A
+      obj.administration = {
+        reportingPeriod: document.getElementById('reportingPeriod').value,
+        year: document.getElementById('year').value,
+        province: document.getElementById('province').value,
+        submittedBy: document.getElementById('submittedBy').value,
+        designation: document.getElementById('designation').value,
+        submissionDate: document.getElementById('submissionDate').value,
+        numFellowships: document.getElementById('numFellowships').value,
+        activeMembers: document.getElementById('activeMembers').value,
+        provincesCovered: document.getElementById('provincesCovered').value
+      };
+
+      // 10Cs
+      obj.tenCs = [];
+      tenCContainer.querySelectorAll('.section').forEach((sec,idx)=>{
+        const actions = sec.querySelector(`[data-key^=actions-${idx}]`)?.value || sec.querySelector('textarea')?.value || '';
+        const results = sec.querySelector(`[data-key^=results-${idx}]`)?.value || '';
+        const kpis = sec.querySelector(`[data-key^=kpis-${idx}]`)?.value || '';
+        const evidence = sec.querySelector(`[data-key^=evidence-${idx}]`)?.value || '';
+        obj.tenCs.push({name: tenCNames[idx], actions, results, kpis, evidence});
+      });
+
+      // other sections
+      obj.evangelism = {
+        soulsWon: document.getElementById('soulsWon').value,
+        soulsWonYTD: document.getElementById('soulsWonYTD').value,
+        baptisms: document.getElementById('baptisms').value,
+        baptismsYTD: document.getElementById('baptismsYTD').value,
+        discipleship: document.getElementById('discipleship').value,
+        discipleshipYTD: document.getElementById('discipleshipYTD').value,
+        convertsIntegrated: document.getElementById('convertsIntegrated').value,
+        missionProjects: document.getElementById('missionProjects').value
+      };
+
+      obj.leadership = collectTableData('leadershipTable');
+      obj.digital = collectTableData('digitalTable');
+      obj.finance = collectTableData('financeTable');
+      obj.challenges = document.getElementById('challenges').value;
+      obj.testimonies = document.getElementById('testimonies').value;
+      obj.authentication = {
+        preparedBy: document.getElementById('preparedBy').value,
+        signatureDate: document.getElementById('signatureDate').value,
+        endorsedBy: document.getElementById('endorsedBy').value,
+        receivedBy: document.getElementById('receivedBy').value
+      };
+
+      const dataStr = JSON.stringify(obj, null, 2);
+      const blob = new Blob([dataStr], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `rccg_youth_report_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetForm(){ if(confirm('Reset the form? All unsaved data will be lost.')) document.getElementById('reportForm').reset(); }
+
+    function printForm(){ window.print(); }
+
+    // allow drop-in logo file when user clicks logo area
+    document.getElementById('logoPlaceholder').addEventListener('click', ()=>{
+      const url = prompt('Enter image URL for logo (or leave blank to keep placeholder):');
+      if(url){
+        const el = document.getElementById('logoPlaceholder');
+        el.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = url; img.alt = 'Logo'; img.style.maxWidth='100%'; img.style.maxHeight='100%';
+        el.appendChild(img);
+      }
+    });
+  </script>
+</body>
+</html>
